@@ -55,11 +55,11 @@ def power_bi_workspace_id(key: FlattenKey,
     value = data[key]
     if public_report and not value:
         # type_ignore_reason: incomplete typing
-        not_empty_validator(key, data, errors, context)  # type:: ignore
+        not_empty_validator(key, data, errors, context)  # type: ignore
         return
     if not public_report:
         # type_ignore_reason: incomplete typing
-        ignore_missing_validator(key, data, errors, context)  # type:: ignore
+        ignore_missing_validator(key, data, errors, context)  # type: ignore
         return
     if not isinstance(value, text_type):
         errors[key].append(_("Power BI Workspace ID must be a string."))

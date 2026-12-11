@@ -23,7 +23,7 @@ def get_view_schema() -> Schema:
 
     schema = {
         # type_ignore_reason: incomplete typing
-        'public_report': [default_validator(False),  # type:: ignore
+        'public_report': [default_validator(False),  # type: ignore
                           boolean_validator],
         'workspace_id': [workspace_id_validator],
         'report_id_%s' % default_locale: [report_id_validator],
