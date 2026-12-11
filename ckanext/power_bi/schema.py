@@ -22,7 +22,9 @@ def get_view_schema() -> Schema:
         helpers.get_supported_locales()
 
     schema = {
-        'public_report': [default_validator(False), boolean_validator],
+        # type_ignore_reason: incomplete typing
+        'public_report': [default_validator(False),  # type:: ignore
+                          boolean_validator],
         'workspace_id': [workspace_id_validator],
         'report_id_%s' % default_locale: [report_id_validator],
         'bookmark_%s' % default_locale: [ignore_missing_validator,
